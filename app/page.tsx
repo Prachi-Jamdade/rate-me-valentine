@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { track } from "@vercel/analytics"
 
 export default function Page() {
   
@@ -124,6 +125,7 @@ export default function Page() {
     if (currentQuestion + 1 < questions.length) {
       setCurrentQuestion(currentQuestion + 1)
     } else {
+      track("quiz_completed")
       setScreen("result")
     }
   }
@@ -168,7 +170,7 @@ export default function Page() {
                   audio.play().catch(() => {})
                   setMusicStarted(true)
                 }
-
+                track("quiz_started")
                 setScreen("question")
               }}
             >
@@ -230,8 +232,15 @@ export default function Page() {
               Your answers say a lot. Maybe more than you expected 💕
             </p>
             <p className="cta-text">So… Valentine? 💘</p>
-            <button className="btn" onClick={() => setScreen("official")}>
+            <button className="btn" 
+              onClick={() => {
+                  track("make_it_official_clicked")
+                  setScreen("official");
+                  }
+                }
+              >
               <span>Make It Official 💌</span>
+              
             </button>
             <button className="btn restart-btn" onClick={() => location.reload()}>
               <span>Take Again ↺</span>
@@ -270,11 +279,12 @@ export default function Page() {
 
             <button
               className="btn"
-              onClick={() =>
+              onClick={() => {
+                track("response_copied")
                 navigator.clipboard.writeText(
                   "Hey 💌 I completed what you sent me. Let’s talk?"
                 )
-              }
+              }}
             >
               <span>Copy this & send 💬</span>
             </button>
