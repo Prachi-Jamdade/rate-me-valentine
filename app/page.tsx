@@ -10,7 +10,7 @@ export default function Page() {
 >("intro")
   const [currentQuestion, setCurrentQuestion] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
-  const [musicStarted, setMusicStarted] = useState(false)
+  // const [musicStarted, setMusicStarted] = useState(false)
 
   const questions = [
     {
@@ -70,31 +70,31 @@ export default function Page() {
     createFloatingHearts()
   }, [])
 
-  useEffect(() => {
-    const audio = document.getElementById("bg-audio") as HTMLAudioElement
-    if (!audio) return
+  // useEffect(() => {
+  //   const audio = document.getElementById("bg-audio") as HTMLAudioElement
+  //   if (!audio) return
 
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        audio.pause()
-      } else if (musicStarted) {
-        audio.play().catch(() => {})
-      }
-    }
+  //   const handleVisibilityChange = () => {
+  //     if (document.hidden) {
+  //       audio.pause()
+  //     } else if (musicStarted) {
+  //       audio.play().catch(() => {})
+  //     }
+  //   }
 
-    const handleUnload = () => {
-      audio.pause()
-      audio.currentTime = 0
-    }
+  //   const handleUnload = () => {
+  //     audio.pause()
+  //     audio.currentTime = 0
+  //   }
 
-    document.addEventListener("visibilitychange", handleVisibilityChange)
-    window.addEventListener("beforeunload", handleUnload)
+  //   document.addEventListener("visibilitychange", handleVisibilityChange)
+  //   window.addEventListener("beforeunload", handleUnload)
 
-    return () => {
-      document.removeEventListener("visibilitychange", handleVisibilityChange)
-      window.removeEventListener("beforeunload", handleUnload)
-    }
-  }, [musicStarted])
+  //   return () => {
+  //     document.removeEventListener("visibilitychange", handleVisibilityChange)
+  //     window.removeEventListener("beforeunload", handleUnload)
+  //   }
+  // }, [musicStarted])
 
 
   function createFloatingHearts() {
@@ -137,12 +137,12 @@ export default function Page() {
 
   return (
     <>
-      <audio
+      {/* <audio
         id="bg-audio"
         src="/golden-brown.mp3"
         loop
         preload="auto"
-      />
+      /> */}
 
       <div className="heart-bg" id="heartBg" />
 
@@ -163,13 +163,13 @@ export default function Page() {
             </p>
             <button className="btn" 
               onClick={() => {
-                const audio = document.getElementById("bg-audio") as HTMLAudioElement
+                // const audio = document.getElementById("bg-audio") as HTMLAudioElement
 
-                if (audio && !musicStarted) {
-                  audio.volume = 0.4 
-                  audio.play().catch(() => {})
-                  setMusicStarted(true)
-                }
+                // if (audio && !musicStarted) {
+                //   audio.volume = 0.4 
+                //   audio.play().catch(() => {})
+                //   setMusicStarted(true)
+                // }
                 track("quiz_started")
                 setScreen("question")
               }}
